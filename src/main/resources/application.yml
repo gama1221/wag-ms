@@ -1,0 +1,52 @@
+server:
+  port: 8443
+  ssl:
+    key-store: classpath:keystore.p12
+    key-store-password: password
+    key-store-type: PKCS12
+    key-alias: localhost
+    enabled: true
+
+spring:
+  websocket:
+    allowed-origins: "*"
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/wagchat?useSSL=false&serverTimezone=UTC
+    username: wagchatuser
+    password: StrongPassword@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:postgresql://localhost:5432/wagchat
+#    username: root
+#    password: password
+
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    # show-sql: true
+    # open-in-view: false
+
+  threads:
+    virtual:
+      enabled: true
+
+  application:
+    name: wag
+  
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+  web:
+    resources:
+      static-locations: classpath:/static/,file:${app.media.upload-dir}
+
+app:
+  media:
+    upload-dir: uploads
+
